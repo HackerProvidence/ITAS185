@@ -174,6 +174,22 @@ def compare_weapons(records):
         print("Highest damage:", second.name)
     else:
         print("Both weapons have equal damage.")
+
+    if first.value > 0 and second.value > 0:
+        first_ratio = first.damage / first.value
+        second_ratio = second.damage / second.value
+
+        print(f"{first.name}: {first_ratio:.4f} damage per cap")
+        print(f"{second.name}: {second_ratio:.4f} damage per cap")
+
+        if first_ratio > second_ratio:
+            print("Best value:", first.name)
+        elif second_ratio > first_ratio:
+            print("Best value:", second.name)
+        else:
+            print("Both weapons offer equal value.")
+    else:
+        print("Cannot calculate damage per cap for weapons worth zero caps.")
 def exit_app(records):
     """Save records before exiting."""
     save_records(records)
