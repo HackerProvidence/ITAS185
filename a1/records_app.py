@@ -95,17 +95,58 @@ def search_records(records):
 
 
 def display_all(records):
-    """Display all saved weapons."""
+    """Display weapons sorted by a selected field."""
     if len(records) == 0:
         print("No weapons available.")
         return
 
+    print("1. Sort by name")
+    print("2. Sort by damage")
+    print("3. Sort by value")
+    print("4. Sort by weapon type")
+
+    choice = input("Sort by: ")
+
+    if choice == "1":
+        sorted_records = sorted(records, key=lambda weapon: weapon.name.lower())
+    elif choice == "2":
+        sorted_records = sorted(records, key=lambda weapon: weapon.damage)
+    elif choice == "3":
+        sorted_records = sorted(records, key=lambda weapon: weapon.value)
+    elif choice == "4":
+        sorted_records = sorted(records, key=lambda weapon: weapon.weapon_type.lower())
+    else:
+        print("Invalid choice.")
+        return
+
+    print(f"{'Name':30} {'Damage':>8} {'Caps':>8} {'Type':15}")
+
+    for weapon in sorted_records:
+        print(weapon)
+
+def filter_records(records):
+    """Display weapons meeting a minimum damage requirement."""
+    if len(records) == 0:
+        print("No weapons available.")
+        return
+
+    try:
+        minimum = int(input("Minimum damage: "))
+    except ValueError:
+        print("Please enter a number.")
+        return
+
+    found = False
+
     print(f"{'Name':30} {'Damage':>8} {'Caps':>8} {'Type':15}")
 
     for weapon in records:
-        print(weapon)
+        if weapon.damage >= minimum:
+            print(weapon)
+            found = True
 
-
+    if found == False:
+        print("No weapons meet this requirement.")
 def exit_app(records):
     """Save records before exiting."""
     save_records(records)
@@ -121,7 +162,8 @@ while True:
     print("3. Remove a weapon")
     print("4. Search for a weapon")
     print("5. Display all weapons")
-    print("6. Exit")
+    print("6. Filter by damage")
+    print("7. Exit")
 
     choice = input("Choice: ")
 
@@ -136,6 +178,8 @@ while True:
     elif choice == "5":
         display_all(records)
     elif choice == "6":
+        filter_records(records)
+    elif choice == "7":
         exit_app(records)
         break
     else:
