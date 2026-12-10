@@ -147,6 +147,49 @@ def filter_records(records):
 
     if found == False:
         print("No weapons meet this requirement.")
+def compare_weapons(records):
+    """Compare two weapons by damage and value."""
+    if len(records) < 2:
+        print("At least two weapons are required.")
+        return
+
+    first_name = input("First weapon: ")
+    second_name = input("Second weapon: ")
+
+    first = find_weapon(records, first_name)
+    second = find_weapon(records, second_name)
+
+    if first is None or second is None:
+        print("Weapon not found.")
+        return
+
+    print("\n=== WEAPON COMPARISON ===")
+    print(f"{'Name':30} {'Damage':>8} {'Caps':>8} {'Type':15}")
+    print(first)
+    print(second)
+
+    if first.damage > second.damage:
+        print("Highest damage:", first.name)
+    elif second.damage > first.damage:
+        print("Highest damage:", second.name)
+    else:
+        print("Both weapons have equal damage.")
+
+    if first.value > 0 and second.value > 0:
+        first_ratio = first.damage / first.value
+        second_ratio = second.damage / second.value
+
+        print(f"{first.name}: {first_ratio:.4f} damage per cap")
+        print(f"{second.name}: {second_ratio:.4f} damage per cap")
+
+        if first_ratio > second_ratio:
+            print("Best value:", first.name)
+        elif second_ratio > first_ratio:
+            print("Best value:", second.name)
+        else:
+            print("Both weapons offer equal value.")
+    else:
+        print("Cannot calculate damage per cap for weapons worth zero caps.")
 def exit_app(records):
     """Save records before exiting."""
     save_records(records)
@@ -163,7 +206,8 @@ while True:
     print("4. Search for a weapon")
     print("5. Display all weapons")
     print("6. Filter by damage")
-    print("7. Exit")
+    print("7. Compare weapons")
+    print("8. Exit")
 
     choice = input("Choice: ")
 
@@ -180,6 +224,8 @@ while True:
     elif choice == "6":
         filter_records(records)
     elif choice == "7":
+        compare_weapons(records)
+    elif choice == "8":
         exit_app(records)
         break
     else:
